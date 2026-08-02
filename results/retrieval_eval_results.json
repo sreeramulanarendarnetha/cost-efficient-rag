@@ -1,0 +1,147 @@
+{
+  "top_k": 5,
+  "num_questions": 15,
+  "avg_recall_at_k": 0.0,
+  "avg_hit_rate": 0.0,
+  "avg_mrr": 0.0,
+  "avg_ndcg_at_k": 0.0,
+  "avg_context_precision": 0.0,
+  "avg_retrieval_latency_ms": 49.447,
+  "per_query": [
+    {
+      "question": "What is idempotent re-ingestion and why does it matter?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 154.7523999979603
+    },
+    {
+      "question": "How is a chunk ID computed?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 39.71579999779351
+    },
+    {
+      "question": "Which vector databases are considered cost-efficient in this project?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 39.665900003456045
+    },
+    {
+      "question": "What embedding model and dimensionality does the default configuration use?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 41.875299997627735
+    },
+    {
+      "question": "What happens when retrieval similarity falls below the threshold?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 42.243099996994715
+    },
+    {
+      "question": "What retrieval metrics are used to evaluate the system?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 41.761799999221694
+    },
+    {
+      "question": "What answer-quality metrics are computed and how?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 42.88700000324752
+    },
+    {
+      "question": "At what vector-count scales is monthly cost modeled?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 43.40389999561012
+    },
+    {
+      "question": "What file types does the ingestion pipeline support?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 43.45679999823915
+    },
+    {
+      "question": "What latency percentiles are tracked for queries?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 43.08160000073258
+    },
+    {
+      "question": "What format does a citation take in a generated answer?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 41.29549999925075
+    },
+    {
+      "question": "What is the default chunk size and overlap?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 41.04609999922104
+    },
+    {
+      "question": "How much does embedded/self-hosted disk storage cost per GB per month?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 43.74289999395842
+    },
+    {
+      "question": "What two HTTP endpoints does the FastAPI service expose?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 39.659399997617584
+    },
+    {
+      "question": "What mandatory metadata fields are stored with each vector?",
+      "recall_at_k": 0.0,
+      "hit_rate": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "context_precision": 0.0,
+      "retrieval_latency_ms": 43.12070000014501
+    }
+  ]
+}

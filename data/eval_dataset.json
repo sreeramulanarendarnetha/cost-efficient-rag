@@ -1,0 +1,112 @@
+[
+  {
+    "question": "What is idempotent re-ingestion and why does it matter?",
+    "ground_truth_answer": "Idempotent re-ingestion means re-ingesting the same document never creates duplicate vectors, because each chunk gets a deterministic SHA-256 ID derived from its source path, index, and text, so already-seen IDs are skipped on upsert.",
+    "relevant_chunk_ids": [
+      "2075b6ea00e59515ec4b9970e5fd4be354070f53bbd4b4591de205903f051fc7",
+      "3ec8df2aa118b01964138118222ab86797d9fa1e5d431cc6baeac804f1a4fbd1"
+    ]
+  },
+  {
+    "question": "How is a chunk ID computed?",
+    "ground_truth_answer": "A chunk ID is the SHA-256 hash of the concatenation of the source path, the chunk index, and the chunk's text content.",
+    "relevant_chunk_ids": [
+      "2075b6ea00e59515ec4b9970e5fd4be354070f53bbd4b4591de205903f051fc7"
+    ]
+  },
+  {
+    "question": "Which vector databases are considered cost-efficient in this project?",
+    "ground_truth_answer": "Embedded or self-hosted vector stores such as ChromaDB, LanceDB, Qdrant Embedded, pgvector, sqlite-vec, and FAISS are considered cost-efficient because they avoid always-on managed pods.",
+    "relevant_chunk_ids": [
+      "3ec8df2aa118b01964138118222ab86797d9fa1e5d431cc6baeac804f1a4fbd1"
+    ]
+  },
+  {
+    "question": "What embedding model and dimensionality does the default configuration use?",
+    "ground_truth_answer": "The default local embedding model is sentence-transformers/all-MiniLM-L6-v2, which produces 384-dimensional vectors.",
+    "relevant_chunk_ids": [
+      "dacfac1522be7ff945f08531acd4240f1317001f0937035559bfdffc134bbc27"
+    ]
+  },
+  {
+    "question": "What happens when retrieval similarity falls below the threshold?",
+    "ground_truth_answer": "If the top retrieved chunk's similarity score is below the configured threshold, or no chunks are retrieved, the system returns a fixed fallback message stating it lacks sufficient information rather than generating an ungrounded answer.",
+    "relevant_chunk_ids": [
+      "603a2cdc316d700438f33453e73cf711d83fc5b7538ab1dad979b62ee9e11751"
+    ]
+  },
+  {
+    "question": "What retrieval metrics are used to evaluate the system?",
+    "ground_truth_answer": "The system is evaluated using Recall@k / Hit Rate, Mean Reciprocal Rank (MRR), nDCG@k, and Context Precision.",
+    "relevant_chunk_ids": [
+      "6dd9679e5cbc093b0c6af0b0b60dbdc3aa6deae5c69a9851c5fd72236471d8b1",
+      "646eb1dbcc954fe5fa9bc0517eb68f9cb266d7822592144438ff33b32636f640",
+      "271f6a299f3b39bdd459cb8bd17ba66de96efe4b1ca8d4a1c8277543623b9d72"
+    ]
+  },
+  {
+    "question": "What answer-quality metrics are computed and how?",
+    "ground_truth_answer": "Faithfulness/groundedness and answer relevance are computed using an LLM-as-a-judge approach, checking whether every claim in the answer is supported by retrieved context and whether the answer addresses the question.",
+    "relevant_chunk_ids": [
+      "dbd7207c5d19251e87bf05cbe7dd9ba25ccfbdb6af7d91793ac8654f413f0def",
+      "36f39c710c510a95e1212106aece110a235c7200170fa31ed6a99cc391022d76"
+    ]
+  },
+  {
+    "question": "At what vector-count scales is monthly cost modeled?",
+    "ground_truth_answer": "Monthly costs are modeled at 100K, 1M, and 10M vector scales.",
+    "relevant_chunk_ids": [
+      "a3d684aabcc30223d276b96d60e5e43d95d7ce6beb9f34f3fb9c8e7c17d7758e"
+    ]
+  },
+  {
+    "question": "What file types does the ingestion pipeline support?",
+    "ground_truth_answer": "The ingestion pipeline supports PDF, HTML, and Markdown files (and plain text).",
+    "relevant_chunk_ids": [
+      "d3d4f598c62e15fa8d30818a11a598377ffc37254bd70046dc9cb8be674a0b57"
+    ]
+  },
+  {
+    "question": "What latency percentiles are tracked for queries?",
+    "ground_truth_answer": "The system tracks p50 and p95 query latency.",
+    "relevant_chunk_ids": [
+      "1e3831f5f768b009c67027259363b60f8ed4988b49649f9f9e998281cd283e8b"
+    ]
+  },
+  {
+    "question": "What format does a citation take in a generated answer?",
+    "ground_truth_answer": "Citations are formatted as a bracketed tag showing the source document and chunk identifier, e.g. [Doc: source_name, Chunk: chunk_index].",
+    "relevant_chunk_ids": [
+      "603a2cdc316d700438f33453e73cf711d83fc5b7538ab1dad979b62ee9e11751"
+    ]
+  },
+  {
+    "question": "What is the default chunk size and overlap?",
+    "ground_truth_answer": "The default chunk size is 500 characters with a 50-character overlap between consecutive chunks.",
+    "relevant_chunk_ids": [
+      "d3d4f598c62e15fa8d30818a11a598377ffc37254bd70046dc9cb8be674a0b57"
+    ]
+  },
+  {
+    "question": "How much does embedded/self-hosted disk storage cost per GB per month?",
+    "ground_truth_answer": "Self-hosted disk storage (e.g. EBS/S3) is estimated at roughly $0.08 per GB per month.",
+    "relevant_chunk_ids": [
+      "fe889e99ee6693ba575302ca10b62aaa6aca766350698180b13ce7bdc08ed066"
+    ]
+  },
+  {
+    "question": "What two HTTP endpoints does the FastAPI service expose?",
+    "ground_truth_answer": "The service exposes a POST /ingest endpoint to trigger document ingestion and a POST /query endpoint that accepts a query, top_k, and metadata filter and returns an answer with citations.",
+    "relevant_chunk_ids": [
+      "e9500f42c5db6aae7187e41c20097f56969f2ec6db9f027604004501da442cfe"
+    ]
+  },
+  {
+    "question": "What mandatory metadata fields are stored with each vector?",
+    "ground_truth_answer": "Each vector stores a doc_id/source, chunk_id, file_type, the text content, and optional custom filter tags such as category or date_created.",
+    "relevant_chunk_ids": [
+      "dacfac1522be7ff945f08531acd4240f1317001f0937035559bfdffc134bbc27",
+      "39ede6e62f9c805c26646831d2c1c15c354b3facd53a42781fbe3a06eabc3aaf"
+    ]
+  }
+]

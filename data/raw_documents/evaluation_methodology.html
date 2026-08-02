@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><title>Evaluation Methodology</title></head>
+<body>
+<h1>Evaluation Methodology</h1>
+
+<h2>Retrieval Metrics</h2>
+<p>
+Retrieval quality is measured with four metrics computed against a fixed benchmark
+set of 15 to 30 questions, each paired with a gold answer and a list of relevant
+chunk IDs. Hit Rate (equivalently Recall@k for a single relevant item) checks
+whether at least one relevant chunk appears in the top-k retrieved results. Mean
+Reciprocal Rank, or MRR, averages the reciprocal of the rank at which the first
+relevant chunk appears across all queries, rewarding systems that surface the
+right chunk earlier. Normalized Discounted Cumulative Gain, or nDCG@k, weights
+relevant chunks by their position in the ranked list and normalizes against the
+ideal ordering. Context Precision measures what fraction of retrieved chunks are
+actually relevant, penalizing noisy retrieval even when a relevant chunk is
+present somewhere in the top-k.
+</p>
+
+<h2>Answer Quality Metrics</h2>
+<p>
+Answer quality is assessed using an LLM-as-a-judge approach for two dimensions.
+Faithfulness, also called groundedness, checks whether every factual statement in
+the generated answer is directly supported by the retrieved context chunks, so the
+judge model is shown both the answer and the context and asked to flag any
+unsupported claim. Answer Relevance checks whether the generated answer actually
+addresses what the user asked, independent of whether it is grounded, so a
+faithful but off-topic answer scores poorly on relevance even though it scores
+well on faithfulness.
+</p>
+
+<h2>Cost and Latency Analysis</h2>
+<p>
+Every query is logged with the time spent in vector search and the time spent in
+the language model call, along with the number of chunks retrieved and the
+estimated prompt and completion token counts. From this log, the system computes
+p50 and p95 latency, the standard percentiles for typical and tail-case response
+time. Monthly cost is modeled at three vector-count scales: 100,000, 1,000,000,
+and 10,000,000 vectors, comparing the embedded, disk-backed vector store against a
+managed cloud vector database's base pod pricing at each scale.
+</p>
+</body>
+</html>

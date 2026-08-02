@@ -1,0 +1,39 @@
+{
+  "cost_by_scale": [
+    {
+      "vector_count": 100000,
+      "embedding_dim": 384,
+      "storage_size_gb": 0.1896,
+      "embedded_db_monthly_cost_usd": 0.0152,
+      "managed_db_monthly_cost_usd": 70.0,
+      "savings_usd": 69.98,
+      "savings_percentage": 99.98
+    },
+    {
+      "vector_count": 1000000,
+      "embedding_dim": 384,
+      "storage_size_gb": 1.8962,
+      "embedded_db_monthly_cost_usd": 0.1517,
+      "managed_db_monthly_cost_usd": 280.0,
+      "savings_usd": 279.85,
+      "savings_percentage": 99.95
+    },
+    {
+      "vector_count": 10000000,
+      "embedding_dim": 384,
+      "storage_size_gb": 18.9617,
+      "embedded_db_monthly_cost_usd": 1.5169,
+      "managed_db_monthly_cost_usd": 1200.0,
+      "savings_usd": 1198.48,
+      "savings_percentage": 99.87
+    }
+  ],
+  "query_log_summary": {
+    "num_queries": 31,
+    "p50_total_latency_ms": 198.46,
+    "p95_total_latency_ms": 9596.812,
+    "avg_estimated_cost_usd": 7.2e-05,
+    "total_estimated_cost_usd": 0.0022,
+    "fallback_rate": 0.5161
+  }
+}
