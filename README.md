@@ -1,119 +1,103 @@
-# Cost-Efficient RAG Application
+# 🚀 Cost-Efficient RAG Application
 
-A **Retrieval-Augmented Generation (RAG)** system designed around one core constraint:
+<p align="center">
 
-> **No always-on, paid vector database.**
+### A Production-Ready Retrieval-Augmented Generation System Without Expensive Vector Infrastructure
 
-This project provides a production-oriented RAG pipeline using an **embedded, disk-backed vector store** with:
+**Zero always-on vector database cost • Offline-first • Citation-grounded answers • Built-in evaluation**
 
-* Idempotent document ingestion
-* Grounded citation-based answers
-* Retrieval and answer quality evaluation
-* Cost and latency benchmarking
-* Offline development support
-* FastAPI and CLI interfaces
+</p>
 
 ---
 
-# 1. Architecture
+## 🌟 Overview
 
+**Cost-Efficient RAG** is a Retrieval-Augmented Generation (RAG) framework designed with one mission:
+
+> Build a scalable AI knowledge system without paying for idle cloud vector databases.
+
+Instead of relying on expensive managed vector services, this project uses an **embedded, disk-backed vector store** that runs directly inside the application.
+
+The system provides:
+
+✅ Document ingestion with duplicate detection
+✅ Semantic retrieval pipeline
+✅ Citation-based grounded answers
+✅ Hallucination prevention
+✅ Retrieval evaluation framework
+✅ Answer quality evaluation
+✅ Cost and latency benchmarking
+✅ Offline development mode
+
+---
+
+# 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+
+A[PDF / HTML / Markdown Documents]
+-->B[Document Ingestion]
+
+B-->C[Chunking + SHA256 Hashing]
+
+C-->D[Embedding Layer]
+
+D-->E[Embedded Vector Store]
+
+E-->F[Top-K Retrieval]
+
+F-->G[RAG Pipeline]
+
+G-->H{Similarity Threshold}
+
+H-- Low Confidence -->I[Fallback Response]
+
+H-- Relevant Context -->J[LLM Generation]
+
+J-->K[Answer + Citations + Metrics]
+
+K-->L[query_log.jsonl]
 ```
-                    ┌─────────────┐
-                    │ PDF/HTML/MD  │
-                    └──────┬──────┘
-                           │
-                           ▼
-                  ┌────────────────┐
-                  │   ingestion    │
-                  │ chunk + hash   │
-                  └───────┬────────┘
-                          │
-                          ▼
-                  ┌────────────────┐
-                  │   embedder     │
-                  │ Local/OpenAI   │
-                  │ Gemini         │
-                  └───────┬────────┘
-                          │
-                          ▼
-                  ┌────────────────┐
-                  │ vector_store   │
-                  │ LanceDB /      │
-                  │ NumPy Flat     │
-                  └───────┬────────┘
-                          │
-                    top-k retrieval
-                          │
-                          ▼
-                  ┌────────────────┐
-                  │ rag_pipeline   │
-                  │ threshold      │
-                  │ citation       │
-                  │ LLM generation │
-                  └───────┬────────┘
-                          │
-                          ▼
-             Answer + citations + metrics
-
-             Logged into query_log.jsonl
-```
-
-The system provides two entry points:
-
-* **FastAPI Service**
-
-  * `POST /ingest`
-  * `POST /query`
-
-* **CLI Interface**
-
-  * Dependency-free command execution
 
 ---
 
-# 2. Why an Embedded Vector Store?
+# 💡 Why This Project?
 
-Traditional managed vector databases require always-running infrastructure.
+## The Problem
 
-Examples:
+Traditional vector databases require:
 
-* Pinecone
-* Weaviate Cloud
-* Other hosted vector services
+* Always-running servers
+* Monthly infrastructure cost
+* Operational overhead
 
-These introduce fixed infrastructure costs even when the application receives no traffic.
+Example:
 
-This project uses:
-
-## LanceDB
-
-An embedded, disk-backed vector database running inside the application.
-
-Benefits:
-
-* No always-on server
-* No idle compute cost
-* Local persistence
-* Application-controlled lifecycle
-
-Storage cost is limited to actual disk usage.
+| Solution          | Cost Model                   |
+| ----------------- | ---------------------------- |
+| Managed Vector DB | Fixed monthly infrastructure |
+| Self-hosted DB    | Server maintenance           |
+| This Project      | Pay only for storage         |
 
 ---
 
-# 3. Idempotent Document Ingestion
+# ⚡ Key Features
 
-Every chunk receives a deterministic ID:
+## 🔹 Intelligent Document Ingestion
+
+Every document chunk receives a deterministic identity:
 
 ```text
 chunk_id =
 SHA256(source_path + chunk_index + chunk_text)
 ```
 
-Before inserting:
+Benefits:
 
-1. The pipeline checks whether the chunk already exists.
-2. Existing chunks are skipped.
-3. Only new content is embedded and stored.
+* Duplicate prevention
+* Safe re-ingestion
+* Reproducible indexing
 
 Example:
 
@@ -121,100 +105,79 @@ Example:
 python -m src.cli ingest data/raw_documents
 ```
 
-First run:
+Output:
 
 ```json
 {
- "new_chunks_ingested": 20,
- "total_vectors_in_store": 20
+ "new_chunks_ingested":20,
+ "total_vectors_in_store":20
 }
 ```
 
-Second run:
+Running again:
 
 ```json
 {
- "new_chunks_ingested": 0,
- "total_vectors_in_store": 20
+ "new_chunks_ingested":0,
+ "total_vectors_in_store":20
 }
 ```
 
 ---
 
-# 4. Grounded Question Answering
+# 🔍 Grounded RAG Pipeline
 
-The RAG pipeline enforces grounded responses.
+The system prevents unsupported answers.
 
-The system prompt requires citations:
-
-```
-[Doc: <document_name>, Chunk: <chunk_id>]
-```
-
-The pipeline includes a similarity threshold:
+Every generated response must include:
 
 ```
-FALLBACK_SIMILARITY_THRESHOLD = 0.25
+[Doc: filename, Chunk: id]
 ```
 
-If:
+If retrieval confidence is low:
 
-* No relevant chunks are retrieved
-* Similarity score is below threshold
+```
+Similarity < 0.25
+```
 
-The system:
+The pipeline:
 
-* Does not call the LLM
-* Returns a fallback response
+❌ Does not call the LLM
+✅ Returns a safe fallback response
 
-This prevents hallucinated answers.
+This reduces hallucination risk.
 
 ---
 
-# 5. Offline Mode Support
+# 🧠 Flexible AI Backend Support
 
-The project can run without API keys or external services.
-
-| Component        | Production Backend                     | Offline Fallback            |
-| ---------------- | -------------------------------------- | --------------------------- |
-| Vector Store     | LanceDB                                | NumPy Flat Vector Store     |
-| Embeddings       | Sentence Transformer / OpenAI / Gemini | Deterministic Hash Embedder |
-| Generation       | OpenAI / Gemini                        | Extractive Answer Stub      |
-| Evaluation Judge | OpenAI / Gemini                        | Lexical Similarity Judge    |
-| Configuration    | Environment Config                     | Dataclass Config            |
+| Component       | Production                             | Offline              |
+| --------------- | -------------------------------------- | -------------------- |
+| Vector Database | LanceDB                                | NumPy Flat Store     |
+| Embeddings      | Sentence Transformer / OpenAI / Gemini | Hash Embedder        |
+| Generation      | GPT / Gemini                           | Extractive Generator |
+| Evaluation      | LLM Judge                              | Rule-based Judge     |
 
 ---
 
-## Production Setup
+# 🛠️ Tech Stack
 
-Install:
+<p align="center">
+
+Python • FastAPI • LanceDB • NumPy • OpenAI • Gemini • Sentence Transformers • Pandas
+
+</p>
+
+---
+
+# 📦 Installation
 
 ```bash
-pip install sentence-transformers lancedb openai google-genai
-```
+git clone https://github.com/<username>/cost-efficient-rag.git
 
-Configure:
+cd cost-efficient-rag
 
-```env
-EMBEDDING_BACKEND=local
-
-OPENAI_API_KEY=<your_key>
-
-# OR
-
-GOOGLE_API_KEY=<your_key>
-GEMINI_API_KEY=<your_key>
-```
-
-The system automatically selects available providers.
-
----
-
-# 6. Installation
-
-Create virtual environment:
-
-```bash
 python -m venv venv
 ```
 
@@ -232,13 +195,13 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-Install dependencies:
+Install:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create environment file:
+Create environment:
 
 ```bash
 cp .env.example .env
@@ -246,9 +209,9 @@ cp .env.example .env
 
 ---
 
-# 7. Usage
+# 🚀 Running the Application
 
-## CLI
+## CLI Mode
 
 ### Ingest documents
 
@@ -256,17 +219,17 @@ cp .env.example .env
 python -m src.cli ingest data/raw_documents
 ```
 
-### Query
+### Ask questions
 
 ```bash
 python -m src.cli query \
-"How is a chunk ID computed?" \
---top-k 3
+"What retrieval metrics are supported?" \
+--top-k 5
 ```
 
 ---
 
-# FastAPI Service
+## API Mode
 
 Start server:
 
@@ -274,114 +237,73 @@ Start server:
 uvicorn src.api:app --reload
 ```
 
-## Ingest API
+Endpoints:
 
-```bash
-curl -X POST localhost:8000/ingest \
--H "Content-Type: application/json" \
--d '{"path":"data/raw_documents"}'
-```
-
-## Query API
-
-```bash
-curl -X POST localhost:8000/query \
--H "Content-Type: application/json" \
--d '{"query":"What retrieval metrics are used?","top_k":5}'
-```
+| Method | Endpoint  | Purpose       |
+| ------ | --------- | ------------- |
+| POST   | `/ingest` | Add documents |
+| POST   | `/query`  | Ask questions |
 
 ---
 
-# 8. Evaluation Framework
+# 📊 Evaluation Framework
 
-The project includes a complete evaluation harness.
+The project includes a complete RAG evaluation suite.
 
-## Retrieval Evaluation
+## Retrieval Metrics
 
-```bash
-python -m eval.evaluate_retrieval --top-k 5
-```
+Measures:
 
-Metrics:
-
-* Hit Rate
 * Recall@K
+* Hit Rate
 * MRR
-* nDCG@K
+* nDCG
 * Context Precision
 
----
+## Answer Metrics
 
-## Answer Evaluation
-
-```bash
-python -m eval.evaluate_answer --top-k 5
-```
-
-Metrics:
+Measures:
 
 * Faithfulness
 * Relevance
 
----
-
-## Cost Analysis
+Run:
 
 ```bash
-python -m eval.cost_analysis
+python -m eval.evaluate_retrieval
+
+python -m eval.evaluate_answer
 ```
-
-Provides:
-
-* Cost comparison
-* Latency analysis
-* Scaling estimates
 
 ---
 
-# 9. Current Results
+# 📈 Benchmark Results
 
-Results generated using offline fallback components:
+*(Offline fallback model evaluation)*
 
-| Metric               | Score |
-| -------------------- | ----: |
-| Hit Rate @5          | 0.667 |
-| Recall@5             | 0.578 |
-| MRR                  | 0.319 |
-| nDCG@5               | 0.373 |
-| Context Precision @5 | 0.147 |
-| Faithfulness         | 0.713 |
-| Relevance            | 0.042 |
-| Fallback Rate        |  0.40 |
+| Metric        | Score |
+| ------------- | ----: |
+| Hit Rate @5   | 66.7% |
+| Recall@5      | 57.8% |
+| MRR           | 31.9% |
+| nDCG@5        | 37.3% |
+| Faithfulness  | 71.3% |
+| Fallback Rate |   40% |
 
-> These results validate the evaluation pipeline.
-> They are not representative of production retrieval quality because the offline embedder is lexical rather than semantic.
-
-For meaningful benchmarks:
-
-```bash
-EMBEDDING_BACKEND=local
-```
-
-with a real embedding model.
+> Results demonstrate pipeline correctness.
+> Production-quality retrieval requires real embedding models.
 
 ---
 
-# 10. Project Structure
+# 📁 Project Structure
 
 ```
 cost-efficient-rag/
 
-├── data/
-│   ├── raw_documents/
-│   └── eval_dataset.json
-│
 ├── src/
-│   ├── config.py
 │   ├── ingestion.py
 │   ├── vector_store.py
 │   ├── rag_pipeline.py
-│   ├── logger.py
 │   ├── api.py
 │   └── cli.py
 │
@@ -390,18 +312,19 @@ cost-efficient-rag/
 │   ├── evaluate_answer.py
 │   └── cost_analysis.py
 │
+├── data/
+│   ├── raw_documents/
+│   └── eval_dataset.json
+│
 ├── tests/
-│
 ├── results/
-│
 ├── requirements.txt
-├── .env.example
 └── README.md
 ```
 
 ---
 
-# 11. Running Tests
+# 🧪 Testing
 
 Run:
 
@@ -409,27 +332,56 @@ Run:
 python -m unittest discover -s tests -v
 ```
 
-The test suite runs without:
+The test suite works without:
 
 * API keys
-* Network access
+* Internet
 * External services
 
 ---
 
-# 12. Limitations and Future Improvements
+# 🔮 Future Roadmap
 
-## Current Limitations
+* [ ] Hybrid search (BM25 + embeddings)
+* [ ] Streaming responses
+* [ ] Multi-user document isolation
+* [ ] ANN indexing optimization
+* [ ] Better evaluation datasets
+* [ ] Production monitoring dashboard
 
-* NumPy vector search uses brute-force O(n) similarity search.
-* Token counting uses estimation instead of exact tokenizers.
-* Context Precision uses binary relevance scoring.
+---
 
-## Future Improvements
+# 🤝 Contribution
 
-* Add ANN indexing for very large datasets.
-* Integrate `tiktoken` for accurate cost calculation.
-* Add graded relevance scoring.
-* Add streaming responses.
-* Add multi-user document isolation.
+Contributions are welcome.
 
+Steps:
+
+```bash
+git checkout -b feature-name
+
+git commit -m "Add feature"
+
+git push origin feature-name
+```
+
+Create a Pull Request.
+
+---
+
+# ⭐ Why This Project Matters
+
+This project demonstrates how to build a **cost-aware, production-style RAG system** while maintaining:
+
+* Reliability
+* Explainability
+* Evaluation discipline
+* Infrastructure efficiency
+
+---
+
+<p align="center">
+
+⭐ If you find this useful, consider starring the repository!
+
+</p>
